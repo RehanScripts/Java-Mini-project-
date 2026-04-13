@@ -6,16 +6,18 @@ import java.lang.instrument.Instrumentation;
 /**
  * Description:
  *
- * @author liuzhengyang
+ * @author RehanScripts
  * @version 1.0
  * @since 2017-03-15
  */
 public class AgentMain {
 	public static void premain(String agentOps, Instrumentation inst) {
+		System.out.println("[javaagent] premain called, target=" + agentOps);
 		instrument(agentOps, inst);
 	}
 
 	public static void agentmain(String agentOps, Instrumentation inst) {
+		System.out.println("[javaagent] agentmain called, target=" + agentOps);
 		instrument(agentOps, inst);
 	}
 
@@ -23,7 +25,7 @@ public class AgentMain {
 	 * agentOps is aop target classname
 	 */
 	private static void instrument(String agentOps, Instrumentation inst) {
-		System.out.println(agentOps);
+		System.out.println("[javaagent] adding transformer for target=" + agentOps);
 		inst.addTransformer(new AOPTransformer(agentOps));
 	}
 }

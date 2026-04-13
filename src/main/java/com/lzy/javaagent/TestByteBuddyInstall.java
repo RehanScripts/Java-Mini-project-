@@ -5,7 +5,7 @@ import java.lang.instrument.Instrumentation;
 import net.bytebuddy.agent.ByteBuddyAgent;
 
 /**
- * @author liuzhengyang
+ * @author RehanScripts
  * 2022/4/13
  */
 public class TestByteBuddyInstall {

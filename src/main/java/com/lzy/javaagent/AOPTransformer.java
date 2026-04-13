@@ -11,7 +11,7 @@ import javassist.CtMethod;
 import javassist.LoaderClassPath;
 
 /**
- * @author liuzhengyang
+ * @author RehanScripts
  * 2022/4/13
  */
 public class AOPTransformer implements ClassFileTransformer {
@@ -32,6 +32,7 @@ public class AOPTransformer implements ClassFileTransformer {
             return null;
         }
         if (className.equals(this.className.replace('.', '/'))) {
+            System.out.println("[javaagent] transforming class=" + className);
             ClassPool classPool = ClassPool.getDefault();
             classPool.appendClassPath(new LoaderClassPath(loader));
             classPool.appendSystemPath();
@@ -43,6 +44,7 @@ public class AOPTransformer implements ClassFileTransformer {
                 }
                 return ctClass.toBytecode();
             } catch (Exception e) {
+                System.out.println("[javaagent] transform failed for class=" + className);
                 e.printStackTrace();
             }
         }
